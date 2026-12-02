@@ -1,0 +1,463 @@
+{
+  "selected_frames": [
+    {
+      "index": 0,
+      "target_angle": 0.0,
+      "frame_num": 162,
+      "actual_angle": 0.03,
+      "angle_diff": 0.03
+    },
+    {
+      "index": 1,
+      "target_angle": 5.62,
+      "frame_num": 24,
+      "actual_angle": 5.48,
+      "angle_diff": 0.15
+    },
+    {
+      "index": 2,
+      "target_angle": 11.25,
+      "frame_num": 35,
+      "actual_angle": 11.24,
+      "angle_diff": 0.01
+    },
+    {
+      "index": 3,
+      "target_angle": 16.88,
+      "frame_num": 200,
+      "actual_angle": 16.93,
+      "angle_diff": 0.06
+    },
+    {
+      "index": 4,
+      "target_angle": 22.5,
+      "frame_num": 168,
+      "actual_angle": 22.37,
+      "angle_diff": 0.13
+    },
+    {
+      "index": 5,
+      "target_angle": 28.12,
+      "frame_num": 238,
+      "actual_angle": 27.71,
+      "angle_diff": 0.41
+    },
+    {
+      "index": 6,
+      "target_angle": 33.75,
+      "frame_num": 12,
+      "actual_angle": 35.79,
+      "angle_diff": 2.04
+    },
+    {
+      "index": 7,
+      "target_angle": 39.38,
+      "frame_num": 222,
+      "actual_angle": 36.45,
+      "angle_diff": 2.93
+    },
+    {
+      "index": 8,
+      "target_angle": 45.0,
+      "frame_num": 222,
+      "actual_angle": 36.45,
+      "angle_diff": 8.55
+    },
+    {
+      "index": 9,
+      "target_angle": 50.62,
+      "frame_num": 222,
+      "actual_angle": 36.45,
+      "angle_diff": 14.18
+    },
+    {
+      "index": 10,
+      "target_angle": 56.25,
+      "frame_num": 222,
+      "actual_angle": 36.45,
+      "angle_diff": 19.8
+    },
+    {
+      "index": 11,
+      "target_angle": 61.88,
+      "frame_num": 174,
+      "actual_angle": 79.3,
+      "angle_diff": 17.43
+    },
+    {
+      "index": 12,
+      "target_angle": 67.5,
+      "frame_num": 174,
+      "actual_angle": 79.3,
+      "angle_diff": 11.8
+    },
+    {
+      "index": 13,
+      "target_angle": 73.12,
+      "frame_num": 174,
+      "actual_angle": 79.3,
+      "angle_diff": 6.18
+    },
+    {
+      "index": 14,
+      "target_angle": 78.75,
+      "frame_num": 174,
+      "actual_angle": 79.3,
+      "angle_diff": 0.55
+    },
+    {
+      "index": 15,
+      "target_angle": 84.38,
+      "frame_num": 175,
+      "actual_angle": 89.2,
+      "angle_diff": 4.82
+    },
+    {
+      "index": 16,
+      "target_angle": 90.0,
+      "frame_num": 171,
+      "actual_angle": 90.07,
+      "angle_diff": 0.07
+    },
+    {
+      "index": 17,
+      "target_angle": 95.62,
+      "frame_num": 152,
+      "actual_angle": 90.76,
+      "angle_diff": 4.87
+    },
+    {
+      "index": 18,
+      "target_angle": 101.25,
+      "frame_num": 152,
+      "actual_angle": 90.76,
+      "angle_diff": 10.49
+    },
+    {
+      "index": 19,
+      "target_angle": 106.88,
+      "frame_num": 152,
+      "actual_angle": 90.76,
+      "angle_diff": 16.12
+    },
+    {
+      "index": 20,
+      "target_angle": 112.5,
+      "frame_num": 152,
+      "actual_angle": 90.76,
+      "angle_diff": 21.74
+    },
+    {
+      "index": 21,
+      "target_angle": 118.12,
+      "frame_num": 152,
+      "actual_angle": 90.76,
+      "angle_diff": 27.37
+    },
+    {
+      "index": 22,
+      "target_angle": 123.75,
+      "frame_num": 112,
+      "actual_angle": 125.52,
+      "angle_diff": 31.77
+    },
+    {
+      "index": 23,
+      "target_angle": 129.38,
+      "frame_num": 84,
+      "actual_angle": 128.19,
+      "angle_diff": 31.19
+    },
+    {
+      "index": 24,
+      "target_angle": 135.0,
+      "frame_num": 230,
+      "actual_angle": 135.0,
+      "angle_diff": 30.0
+    },
+    {
+      "index": 25,
+      "target_angle": 140.62,
+      "frame_num": 64,
+      "actual_angle": 166.7,
+      "angle_diff": 26.07
+    },
+    {
+      "index": 26,
+      "target_angle": 146.25,
+      "frame_num": 64,
+      "actual_angle": 166.7,
+      "angle_diff": 20.45
+    },
+    {
+      "index": 27,
+      "target_angle": 151.88,
+      "frame_num": 64,
+      "actual_angle": 166.7,
+      "angle_diff": 14.82
+    },
+    {
+      "index": 28,
+      "target_angle": 157.5,
+      "frame_num": 64,
+      "actual_angle": 166.7,
+      "angle_diff": 9.2
+    },
+    {
+      "index": 29,
+      "target_angle": 163.12,
+      "frame_num": 64,
+      "actual_angle": 166.7,
+      "angle_diff": 3.57
+    },
+    {
+      "index": 30,
+      "target_angle": 168.75,
+      "frame_num": 45,
+      "actual_angle": 170.19,
+      "angle_diff": 1.44
+    },
+    {
+      "index": 31,
+      "target_angle": 174.38,
+      "frame_num": 60,
+      "actual_angle": 172.57,
+      "angle_diff": 1.81
+    },
+    {
+      "index": 32,
+      "target_angle": 180.0,
+      "frame_num": 95,
+      "actual_angle": 179.89,
+      "angle_diff": 0.11
+    },
+    {
+      "index": 33,
+      "target_angle": 185.62,
+      "frame_num": 153,
+      "actual_angle": 185.75,
+      "angle_diff": 0.12
+    },
+    {
+      "index": 34,
+      "target_angle": 191.25,
+      "frame_num": 43,
+      "actual_angle": 188.03,
+      "angle_diff": 3.22
+    },
+    {
+      "index": 35,
+      "target_angle": 196.88,
+      "frame_num": 144,
+      "actual_angle": 198.93,
+      "angle_diff": 2.06
+    },
+    {
+      "index": 36,
+      "target_angle": 202.5,
+      "frame_num": 144,
+      "actual_angle": 198.93,
+      "angle_diff": 3.57
+    },
+    {
+      "index": 37,
+      "target_angle": 208.12,
+      "frame_num": 144,
+      "actual_angle": 198.93,
+      "angle_diff": 9.19
+    },
+    {
+      "index": 38,
+      "target_angle": 213.75,
+      "frame_num": 144,
+      "actual_angle": 198.93,
+      "angle_diff": 14.82
+    },
+    {
+      "index": 39,
+      "target_angle": 219.38,
+      "frame_num": 144,
+      "actual_angle": 198.93,
+      "angle_diff": 20.44
+    },
+    {
+      "index": 40,
+      "target_angle": 225.0,
+      "frame_num": 144,
+      "actual_angle": 198.93,
+      "angle_diff": 26.07
+    },
+    {
+      "index": 41,
+      "target_angle": 230.62,
+      "frame_num": 144,
+      "actual_angle": 198.93,
+      "angle_diff": 31.69
+    },
+    {
+      "index": 42,
+      "target_angle": 236.25,
+      "frame_num": 83,
+      "actual_angle": 266.92,
+      "angle_diff": 30.67
+    },
+    {
+      "index": 43,
+      "target_angle": 241.88,
+      "frame_num": 83,
+      "actual_angle": 266.92,
+      "angle_diff": 25.05
+    },
+    {
+      "index": 44,
+      "target_angle": 247.5,
+      "frame_num": 83,
+      "actual_angle": 266.92,
+      "angle_diff": 19.42
+    },
+    {
+      "index": 45,
+      "target_angle": 253.12,
+      "frame_num": 83,
+      "actual_angle": 266.92,
+      "angle_diff": 13.8
+    },
+    {
+      "index": 46,
+      "target_angle": 258.75,
+      "frame_num": 83,
+      "actual_angle": 266.92,
+      "angle_diff": 8.17
+    },
+    {
+      "index": 47,
+      "target_angle": 264.38,
+      "frame_num": 83,
+      "actual_angle": 266.92,
+      "angle_diff": 2.55
+    },
+    {
+      "index": 48,
+      "target_angle": 270.0,
+      "frame_num": 187,
+      "actual_angle": 269.98,
+      "angle_diff": 0.02
+    },
+    {
+      "index": 49,
+      "target_angle": 275.62,
+      "frame_num": 143,
+      "actual_angle": 276.66,
+      "angle_diff": 1.04
+    },
+    {
+      "index": 50,
+      "target_angle": 281.25,
+      "frame_num": 140,
+      "actual_angle": 280.79,
+      "angle_diff": 0.46
+    },
+    {
+      "index": 51,
+      "target_angle": 286.88,
+      "frame_num": 140,
+      "actual_angle": 280.79,
+      "angle_diff": 6.08
+    },
+    {
+      "index": 52,
+      "target_angle": 292.5,
+      "frame_num": 57,
+      "actual_angle": 304.13,
+      "angle_diff": 11.63
+    },
+    {
+      "index": 53,
+      "target_angle": 298.12,
+      "frame_num": 57,
+      "actual_angle": 304.13,
+      "angle_diff": 6.0
+    },
+    {
+      "index": 54,
+      "target_angle": 303.75,
+      "frame_num": 57,
+      "actual_angle": 304.13,
+      "angle_diff": 0.38
+    },
+    {
+      "index": 55,
+      "target_angle": 309.38,
+      "frame_num": 57,
+      "actual_angle": 304.13,
+      "angle_diff": 5.25
+    },
+    {
+      "index": 56,
+      "target_angle": 315.0,
+      "frame_num": 57,
+      "actual_angle": 304.13,
+      "angle_diff": 10.87
+    },
+    {
+      "index": 57,
+      "target_angle": 320.62,
+      "frame_num": 131,
+      "actual_angle": 336.12,
+      "angle_diff": 15.5
+    },
+    {
+      "index": 58,
+      "target_angle": 326.25,
+      "frame_num": 131,
+      "actual_angle": 336.12,
+      "angle_diff": 9.87
+    },
+    {
+      "index": 59,
+      "target_angle": 331.88,
+      "frame_num": 131,
+      "actual_angle": 336.12,
+      "angle_diff": 4.25
+    },
+    {
+      "index": 60,
+      "target_angle": 337.5,
+      "frame_num": 160,
+      "actual_angle": 337.56,
+      "angle_diff": 0.06
+    },
+    {
+      "index": 61,
+      "target_angle": 343.12,
+      "frame_num": 42,
+      "actual_angle": 344.47,
+      "angle_diff": 1.35
+    },
+    {
+      "index": 62,
+      "target_angle": 348.75,
+      "frame_num": 90,
+      "actual_angle": 349.52,
+      "angle_diff": 0.77
+    },
+    {
+      "index": 63,
+      "target_angle": 354.38,
+      "frame_num": 91,
+      "actual_angle": 355.34,
+      "angle_diff": 0.96
+    }
+  ],
+  "compass_directions": {
+    "RIGHT (0\u00b0)": 162,
+    "UP-RIGHT (45\u00b0)": 222,
+    "UP (90\u00b0)": 171,
+    "UP-LEFT (135\u00b0)": 230,
+    "LEFT (180\u00b0)": 95,
+    "DOWN-LEFT (225\u00b0)": 144,
+    "DOWN (270\u00b0)": 187,
+    "DOWN-RIGHT (315\u00b0)": 57
+  },
+  "center_frame": 230
+}
