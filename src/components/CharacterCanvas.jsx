@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { damp, subscribeFrame } from '../utils/animationLoop';
 
 const BG_HEX = '#f40a09';
 
@@ -35,44 +36,76 @@ function clamp(val, min, max) {
 
 export default function CharacterCanvas({ onLoaded }) {
   const canvasRef = useRef(null);
-  const [loadedCount, setLoadedCount] = useState(0);
+  const progressFillRef = useRef(null);
+  const progressLabelRef = useRef(null);
   const [isReady, setIsReady] = useState(false);
 
-  const imagesRef = useRef({});
+  const onLoadedRef = useRef(onLoaded);
+  onLoadedRef.current = onLoaded;
 
-  // Start cursor at neutral eye center so initial pose is straight-ahead eye contact
-  const cursorRef = useRef({
-    x: window.innerWidth * 0.5,
-    y: window.innerHeight * 0.37,
-    targetX: window.innerWidth * 0.5,
-    targetY: window.innerHeight * 0.37,
-    hasPointer: false,
+  const imagesRef = useRef({});
+  const scaledCacheRef = useRef({});
+  const bgCanvasRef = useRef(null);
+
+  // Cached layout & viewport metrics updated strictly on resize / init
+  const metricsRef = useRef({
+    dpr: 1,
+    rectLeft: 0,
+    rectTop: 0,
+    displayWidth: 1920,
+    displayHeight: 1080,
+    drawW: 1920,
+    drawH: 1080,
+    baseDrawX: 0,
+    baseDrawY: 0,
+    eyeOriginX: 950,
+    eyeOriginY: 400,
+    spanX: 684,
+    spanY: 490,
+    maxParallaxX: 14,
+    maxParallaxY: 10,
   });
 
+  // Mutable cursor & animation state kept out of React state
   const animStateRef = useRef({
+    cursorX: typeof window !== 'undefined' ? window.innerWidth * 0.5 : 960,
+    cursorY: typeof window !== 'undefined' ? window.innerHeight * 0.37 : 400,
     gazeX: 0,
     gazeY: 0,
     parallaxX: 0,
     parallaxY: 0,
+    lastGazeX: NaN,
+    lastGazeY: NaN,
+    lastParallaxX: NaN,
+    lastParallaxY: NaN,
+    needsDraw: true,
   });
 
-  // Preload only the calibrated unique gaze frames
+  // Preload the calibrated unique gaze frames once on mount
   useEffect(() => {
+    let cancelled = false;
     let count = 0;
     const loadedMap = {};
     const total = UNIQUE_FRAME_NAMES.length;
 
     const handleDone = () => {
+      if (cancelled) return;
       count++;
-      setLoadedCount(count);
+      if (progressFillRef.current) {
+        progressFillRef.current.style.width = `${Math.round((count / total) * 100)}%`;
+      }
+      if (progressLabelRef.current) {
+        progressLabelRef.current.textContent = `${count} / ${total} frames`;
+      }
       if (count === total) {
         setIsReady(true);
-        if (onLoaded) onLoaded();
+        if (onLoadedRef.current) onLoadedRef.current();
       }
     };
 
     UNIQUE_FRAME_NAMES.forEach((name) => {
       const img = new Image();
+      img.decoding = 'async';
       img.src = `/frames/${name}.webp?v=5`;
       img.onload = handleDone;
       img.onerror = handleDone;
@@ -80,65 +113,96 @@ export default function CharacterCanvas({ onLoaded }) {
     });
 
     imagesRef.current = loadedMap;
-  }, [onLoaded]);
-
-  // Track pointer position smoothly
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      cursorRef.current.targetX = e.clientX;
-      cursorRef.current.targetY = e.clientY;
-      cursorRef.current.hasPointer = true;
-    };
-
-    const handleTouchMove = (e) => {
-      if (e.touches && e.touches[0]) {
-        cursorRef.current.targetX = e.touches[0].clientX;
-        cursorRef.current.targetY = e.touches[0].clientY;
-        cursorRef.current.hasPointer = true;
-      }
-    };
-
-    const handleMouseLeave = () => {
-      cursorRef.current.hasPointer = false;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('touchmove', handleTouchMove, { passive: true });
-    document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('touchmove', handleTouchMove);
-      document.removeEventListener('mouseleave', handleMouseLeave);
+      cancelled = true;
     };
   }, []);
 
-  // Frame-rate-independent 2D gaze & head coordination loop
+  // Single shared rAF loop + resize-only bounds/offscreen caching
   useEffect(() => {
-    if (!isReady) return;
+    if (!isReady) return undefined;
 
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return undefined;
 
-    let animationFrameId;
-    let lastTime = performance.now();
+    const getCachedFrame = (name) => {
+      const cache = scaledCacheRef.current;
+      if (cache[name]) return cache[name];
 
-    const render = (now) => {
-      const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
-      lastTime = now;
+      const img = imagesRef.current[name];
+      if (!img || !img.complete || img.naturalWidth === 0) return null;
 
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const displayWidth = window.innerWidth;
-      const displayHeight = window.innerHeight;
+      const m = metricsRef.current;
+      // Pre-render offscreen at target device resolution (capped at native dimensions to save memory)
+      const targetW = Math.min(Math.ceil(m.drawW * m.dpr), img.naturalWidth);
+      const targetH = Math.min(Math.ceil(m.drawH * m.dpr), img.naturalHeight);
 
-      if (canvas.width !== displayWidth * dpr || canvas.height !== displayHeight * dpr) {
-        canvas.width = displayWidth * dpr;
-        canvas.height = displayHeight * dpr;
+      const offscreen = document.createElement('canvas');
+      offscreen.width = Math.max(1, targetW);
+      offscreen.height = Math.max(1, targetH);
+      const octx = offscreen.getContext('2d', { alpha: false });
+      if (octx) {
+        octx.drawImage(img, 0, 0, offscreen.width, offscreen.height);
       }
 
-      ctx.save();
-      ctx.scale(dpr, dpr);
+      cache[name] = offscreen;
+      return offscreen;
+    };
+
+    let idleHandle = null;
+    let idleIndex = 0;
+    const useIdleCb = typeof window.requestIdleCallback === 'function';
+
+    const cancelIdleWarm = () => {
+      if (idleHandle === null) return;
+      if (useIdleCb && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleHandle);
+      } else {
+        window.clearTimeout(idleHandle);
+      }
+      idleHandle = null;
+    };
+
+    const warmNextFrame = (deadline) => {
+      idleHandle = null;
+      while (
+        idleIndex < UNIQUE_FRAME_NAMES.length &&
+        (!deadline || deadline.timeRemaining() > 2 || deadline.didTimeout)
+      ) {
+        getCachedFrame(UNIQUE_FRAME_NAMES[idleIndex]);
+        idleIndex++;
+      }
+      if (idleIndex < UNIQUE_FRAME_NAMES.length) {
+        idleHandle = useIdleCb
+          ? window.requestIdleCallback(warmNextFrame, { timeout: 250 })
+          : window.setTimeout(() => warmNextFrame(null), 16);
+      }
+    };
+
+    const scheduleIdleWarm = () => {
+      cancelIdleWarm();
+      idleIndex = 0;
+      idleHandle = useIdleCb
+        ? window.requestIdleCallback(warmNextFrame, { timeout: 250 })
+        : window.setTimeout(() => warmNextFrame(null), 16);
+    };
+
+    const updateMetrics = () => {
+      const rect = canvas.getBoundingClientRect();
+      const displayWidth = rect.width || window.innerWidth;
+      const displayHeight = rect.height || window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const pixelWidth = Math.max(1, Math.round(displayWidth * dpr));
+      const pixelHeight = Math.max(1, Math.round(displayHeight * dpr));
+
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
 
       const centerImg = imagesRef.current[CENTER_FRAME];
       const imgW = (centerImg && centerImg.naturalWidth) || 1920;
@@ -151,41 +215,99 @@ export default function CharacterCanvas({ onLoaded }) {
       const baseDrawX = (displayWidth - drawW) / 2;
       const baseDrawY = (displayHeight - drawH) / 2;
 
-      // Neutral eye-midpoint position on screen
       const eyeOriginX = baseDrawX + drawW * 0.495;
       const eyeOriginY = baseDrawY + drawH * 0.37;
 
-      const cursor = cursorRef.current;
-      if (!cursor.hasPointer) {
-        cursor.targetX = eyeOriginX;
-        cursor.targetY = eyeOriginY;
-      }
-
-      // Uniform exponential smoothing synchronized with CustomCursor
-      const cursorAlpha = 1 - Math.exp(-16 * dt);
-      const gazeAlpha = 1 - Math.exp(-10 * dt);
-      const parallaxAlpha = 1 - Math.exp(-8 * dt);
-
-      cursor.x += (cursor.targetX - cursor.x) * cursorAlpha;
-      cursor.y += (cursor.targetY - cursor.y) * cursorAlpha;
-
-      // Normalize displacement around eye origin into [-1, 1] 2D gaze coordinates
       const spanX = Math.max(eyeOriginX, displayWidth - eyeOriginX) * 0.72;
       const spanY = Math.max(eyeOriginY, displayHeight - eyeOriginY) * 0.72;
 
-      const targetGazeX = clamp((cursor.x - eyeOriginX) / Math.max(spanX, 1), -1, 1);
-      const targetGazeY = clamp((cursor.y - eyeOriginY) / Math.max(spanY, 1), -1, 1);
+      const maxParallaxX = Math.min(14, Math.max(0, (drawW - displayWidth) * 0.45));
+      const maxParallaxY = Math.min(10, Math.max(0, (drawH - displayHeight) * 0.45));
 
-      // Smooth in 2D Cartesian space so crossing center passes naturally through eye contact
+      metricsRef.current = {
+        dpr,
+        rectLeft: rect.left,
+        rectTop: rect.top,
+        displayWidth,
+        displayHeight,
+        drawW,
+        drawH,
+        baseDrawX,
+        baseDrawY,
+        eyeOriginX,
+        eyeOriginY,
+        spanX: Math.max(spanX, 1),
+        spanY: Math.max(spanY, 1),
+        maxParallaxX,
+        maxParallaxY,
+      };
+
+      // Cache static solid background offscreen once per resize
+      let bgCanvas = bgCanvasRef.current;
+      if (!bgCanvas) {
+        bgCanvas = document.createElement('canvas');
+        bgCanvasRef.current = bgCanvas;
+      }
+      bgCanvas.width = pixelWidth;
+      bgCanvas.height = pixelHeight;
+      const bctx = bgCanvas.getContext('2d', { alpha: false });
+      if (bctx) {
+        bctx.fillStyle = BG_HEX;
+        bctx.fillRect(0, 0, pixelWidth, pixelHeight);
+      }
+
+      // Invalidate pre-scaled frame cache on resize and warm center pose immediately
+      scaledCacheRef.current = {};
+      getCachedFrame(CENTER_FRAME);
+      animStateRef.current.needsDraw = true;
+      scheduleIdleWarm();
+    };
+
+    updateMetrics();
+    window.addEventListener('resize', updateMetrics, { passive: true });
+
+    const onFrame = (dt, pointer) => {
+      const m = metricsRef.current;
       const state = animStateRef.current;
-      state.gazeX += (targetGazeX - state.gazeX) * gazeAlpha;
-      state.gazeY += (targetGazeY - state.gazeY) * gazeAlpha;
 
-      // Coordinated subtle head/body lean toward cursor
-      const targetParallaxX = state.gazeX * 14;
-      const targetParallaxY = state.gazeY * 10;
-      state.parallaxX += (targetParallaxX - state.parallaxX) * parallaxAlpha;
-      state.parallaxY += (targetParallaxY - state.parallaxY) * parallaxAlpha;
+      const targetX =
+        pointer.hasMoved && pointer.isInside
+          ? pointer.x - m.rectLeft
+          : m.eyeOriginX;
+      const targetY =
+        pointer.hasMoved && pointer.isInside
+          ? pointer.y - m.rectTop
+          : m.eyeOriginY;
+
+      state.cursorX = damp(state.cursorX, targetX, 16, dt);
+      state.cursorY = damp(state.cursorY, targetY, 16, dt);
+
+      const targetGazeX = clamp((state.cursorX - m.eyeOriginX) / m.spanX, -1, 1);
+      const targetGazeY = clamp((state.cursorY - m.eyeOriginY) / m.spanY, -1, 1);
+
+      state.gazeX = damp(state.gazeX, targetGazeX, 10, dt);
+      state.gazeY = damp(state.gazeY, targetGazeY, 10, dt);
+
+      const targetParallaxX = state.gazeX * m.maxParallaxX;
+      const targetParallaxY = state.gazeY * m.maxParallaxY;
+
+      state.parallaxX = damp(state.parallaxX, targetParallaxX, 8, dt);
+      state.parallaxY = damp(state.parallaxY, targetParallaxY, 8, dt);
+
+      const isSettled =
+        !state.needsDraw &&
+        Math.abs(state.gazeX - state.lastGazeX) < 0.0004 &&
+        Math.abs(state.gazeY - state.lastGazeY) < 0.0004 &&
+        Math.abs(state.parallaxX - state.lastParallaxX) < 0.02 &&
+        Math.abs(state.parallaxY - state.lastParallaxY) < 0.02;
+
+      if (isSettled) return;
+
+      state.lastGazeX = state.gazeX;
+      state.lastGazeY = state.gazeY;
+      state.lastParallaxX = state.parallaxX;
+      state.lastParallaxY = state.parallaxY;
+      state.needsDraw = false;
 
       // Convert smoothed 2D Cartesian gaze to polar (r, sector) for bilinear frame lookup
       const radius = Math.min(1, Math.hypot(state.gazeX, state.gazeY));
@@ -197,7 +319,6 @@ export default function CharacterCanvas({ onLoaded }) {
       const s1 = (s0 + 1) % GAZE_SECTORS.length;
       const angBlend = smoothCosine(sectorFloat - Math.floor(sectorFloat));
 
-      // Compute exact normalized layer weights summing to 1.0
       const weights = {};
       const addWeight = (name, w) => {
         if (w <= 0.002) return;
@@ -217,37 +338,48 @@ export default function CharacterCanvas({ onLoaded }) {
         addWeight(GAZE_SECTORS[s1].outer, t * angBlend);
       }
 
-      // Fill background
-      ctx.fillStyle = BG_HEX;
-      ctx.fillRect(0, 0, displayWidth, displayHeight);
-
-      const drawX = baseDrawX + state.parallaxX;
-      const drawY = baseDrawY + state.parallaxY;
-
-      // Sort descending by weight so dominant pose is base layer (alpha 1.0)
-      // Sequential compositing: alpha_i = w_i / sum(w_0..w_i) yields exact sum(w_i * I_i)
       const layers = Object.entries(weights).sort((a, b) => b[1] - a[1]);
-      let cumulativeWeight = 0;
 
+      const dx = (m.baseDrawX + state.parallaxX) * m.dpr;
+      const dy = (m.baseDrawY + state.parallaxY) * m.dpr;
+      const dw = m.drawW * m.dpr;
+      const dh = m.drawH * m.dpr;
+
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+      // Draw cached static background only if base frame is unavailable or doesn't cover canvas
+      if (layers.length === 0 && bgCanvasRef.current) {
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bgCanvasRef.current, 0, 0);
+      }
+
+      let cumulativeWeight = 0;
       for (const [name, weight] of layers) {
-        const img = imagesRef.current[name];
-        if (!img || !img.complete || img.naturalWidth === 0) continue;
+        const frameCanvas = getCachedFrame(name);
+        if (!frameCanvas) continue;
 
         cumulativeWeight += weight;
         const alpha = cumulativeWeight > 0 ? weight / cumulativeWeight : 1;
         ctx.globalAlpha = Math.min(1, Math.max(0, alpha));
-        ctx.drawImage(img, drawX, drawY, drawW, drawH);
+        ctx.drawImage(frameCanvas, dx, dy, dw, dh);
+      }
+
+      if (cumulativeWeight === 0 && bgCanvasRef.current) {
+        ctx.globalAlpha = 1;
+        ctx.drawImage(bgCanvasRef.current, 0, 0);
       }
 
       ctx.globalAlpha = 1;
-      ctx.restore();
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    animationFrameId = requestAnimationFrame(render);
+    const unsubscribe = subscribeFrame(onFrame);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('resize', updateMetrics);
+      cancelIdleWarm();
+      unsubscribe();
+      scaledCacheRef.current = {};
+      bgCanvasRef.current = null;
     };
   }, [isReady]);
 
@@ -277,15 +409,18 @@ export default function CharacterCanvas({ onLoaded }) {
             borderRadius: '2px',
             overflow: 'hidden'
           }}>
-            <div style={{
-              width: `${Math.round((loadedCount / totalFrames) * 100)}%`,
-              height: '100%',
-              background: '#ffffff',
-              transition: 'width 0.2s ease'
-            }} />
+            <div
+              ref={progressFillRef}
+              style={{
+                width: '0%',
+                height: '100%',
+                background: '#ffffff',
+                transition: 'width 0.2s ease'
+              }}
+            />
           </div>
-          <div style={{ fontSize: '0.75rem', marginTop: '8px', opacity: 0.7 }}>
-            {loadedCount} / {totalFrames} frames
+          <div ref={progressLabelRef} style={{ fontSize: '0.75rem', marginTop: '8px', opacity: 0.7 }}>
+            0 / {totalFrames} frames
           </div>
         </div>
       )}
