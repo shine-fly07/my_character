@@ -6,25 +6,25 @@ export default function WorkModal({ isOpen, onClose }) {
 
   const projects = [
     {
-      title: "Algorithmic Code Visualizer",
-      category: "Full Stack & CS Engineering",
-      description: "Interactive data structure & graph algorithm visualizer built with React, WebGL, and WebAssembly for CS education.",
-      tags: ["React", "TypeScript", "Wasm", "Tailwind"],
-      metrics: "Interactive 3D Graphs"
+      title: "UdyamAI",
+      category: "AI-Driven Business Advisory Platform",
+      description: "Contributed to an AI-powered platform for hyper-local business feasibility analysis, financial planning, market analysis, government scheme matching, and multilingual AI assistance for rural and semi-urban micro-entrepreneurs.",
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+      metrics: "SIH Internal Selection"
     },
     {
-      title: "Intelligent Code Assistant AI",
-      category: "AI & Full Stack",
-      description: "Full-stack developer hub providing real-time code analysis, syntax parsing, and automated documentation generation.",
-      tags: ["Next.js", "Node.js", "Python", "FastAPI"],
-      metrics: "Sub-100ms Latency"
+      title: "FixMyArea",
+      category: "Civic Issue Tracking Platform",
+      description: "Developed a full-stack civic issue tracking platform enabling citizens to file complaints, upload images, track issue status, and receive notifications, with an admin dashboard for analytics, filtering, status management, and user management.",
+      tags: ["Python", "Flask", "SQLite", "Bootstrap 5", "JavaScript", "Chart.js"],
+      metrics: "Full-Stack Web App"
     },
     {
-      title: "Campus Connect Ecosystem",
-      category: "Web Application",
-      description: "Comprehensive university platform for real-time collaboration, peer code reviews, and technical project showcases.",
-      tags: ["React", "PostgreSQL", "WebSockets", "Docker"],
-      metrics: "5,000+ Active Users"
+      title: "Lakeside",
+      category: "Procedural Pixel-Art Animation",
+      description: "Built a seamless 24-second, four-season animation drawn entirely in code with visual effects such as dithering, haze and bloom, plus 1080×1920 video export.",
+      tags: ["Python", "NumPy", "Pygame", "FFmpeg"],
+      metrics: "1080×1920 Procedural Render"
     }
   ];
 

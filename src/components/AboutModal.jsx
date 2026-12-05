@@ -5,9 +5,10 @@ export default function AboutModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   const skills = [
-    { title: "Languages & Core", items: ["Java / C++", "JavaScript (ES6+)", "TypeScript", "Python", "SQL & HTML5/CSS3"] },
-    { title: "Frontend & UI", items: ["React.js", "Next.js", "Canvas & WebGL", "Tailwind CSS", "Redux Toolkit"] },
-    { title: "Backend & Systems", items: ["Node.js / Express", "RESTful APIs", "PostgreSQL / MongoDB", "Git / GitHub", "Docker & Linux"] }
+    { title: "Languages", items: ["Python & SQL (primary)", "JavaScript (primary)", "Java (foundational)", "C"] },
+    { title: "Frameworks & Libraries", items: ["Flask", "React.js", "Tailwind CSS", "NumPy & Pandas", "Matplotlib"] },
+    { title: "Tools & Cloud", items: ["VSCode & Android Studio", "Git / GitHub", "Google Colab", "AWS"] },
+    { title: "Backend & Coursework", items: ["API Development", "Data Modeling", "Data Structures & Algorithms", "OS, Networking & Databases"] }
   ];
 
   return (
@@ -24,22 +25,22 @@ export default function AboutModal({ isOpen, onClose }) {
           </span>
         </div>
 
-        <h2 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '12px' }}>About Saanvi</h2>
+        <h2 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '12px' }}>About Saanvi Gupta</h2>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.9rem', marginBottom: '16px' }}>
           <GraduationCap size={18} style={{ color: '#ffffff' }} />
-          <span>Computer Science & Engineering Student | Aspiring Full Stack Developer</span>
+          <span>B.E. Computer Science & Engineering · Dayananda Sagar College of Engineering (CGPA: 9.75)</span>
         </div>
 
         <p style={{ fontSize: '0.95rem', lineHeight: 1.65, color: 'rgba(255, 255, 255, 0.85)', marginBottom: '24px' }}>
-          I am a passionate Computer Science Engineering student dedicated to building thoughtful digital experiences where clean code meets creative design. With a strong foundation in data structures, algorithms, and modern web frameworks, I love solving complex technical challenges and turning ideas into useful, real-world products.
+          Motivated Computer Science and Engineering student with a strong foundation in Python, C, Data Structures & Algorithms, and web development, with hands-on experience building AI/ML-oriented and full-stack projects. Interested in applying problem-solving and software development skills to build practical, technology-driven solutions while gaining industry experience in software development, artificial intelligence, and machine learning.
         </p>
 
         <h3 style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '14px', borderBottom: '1px solid rgba(255, 255, 255, 0.15)', paddingBottom: '8px' }}>
           Technical Stack & Tools
         </h3>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
           {skills.map((cat, i) => (
             <div key={i} style={{
               background: 'rgba(255, 255, 255, 0.05)',

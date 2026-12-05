@@ -31,9 +31,70 @@ export default function ContactModal({ isOpen, onClose }) {
         </div>
 
         <h2 style={{ fontSize: '2rem', fontWeight: 700, marginBottom: '6px' }}>Let's Connect with Saanvi</h2>
-        <p style={{ fontSize: '0.9rem', color: 'rgba(255, 255, 255, 0.75)', marginBottom: '24px' }}>
-          Interested in working together, discussing Full Stack opportunities, or collaborating on creative tech projects? Drop a message below!
+        <p style={{ fontSize: '0.9rem', color: 'rgba(255, 255, 255, 0.75)', marginBottom: '16px' }}>
+          Interested in working together, discussing Full Stack or AI/ML opportunities, or collaborating on creative tech projects? Reach out directly or drop a message below!
         </p>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
+          <a
+            href="mailto:guptasaanvi490@gmail.com"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '0.78rem',
+              color: 'rgba(255, 255, 255, 0.9)',
+              background: 'rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              borderRadius: '9999px',
+              padding: '5px 12px',
+              textDecoration: 'none',
+            }}
+          >
+            <Mail size={13} />
+            <span>guptasaanvi490@gmail.com</span>
+          </a>
+          <a
+            href="https://linkedin.com/in/saanvi-gupta-423b703a5"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '0.78rem',
+              color: 'rgba(255, 255, 255, 0.9)',
+              background: 'rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              borderRadius: '9999px',
+              padding: '5px 12px',
+              textDecoration: 'none',
+            }}
+          >
+            <Linkedin size={13} />
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="https://github.com/shine-fly07"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '0.78rem',
+              color: 'rgba(255, 255, 255, 0.9)',
+              background: 'rgba(255, 255, 255, 0.08)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              borderRadius: '9999px',
+              padding: '5px 12px',
+              textDecoration: 'none',
+            }}
+          >
+            <Github size={13} />
+            <span>github.com/shine-fly07</span>
+          </a>
+        </div>
 
         {submitted ? (
           <div style={{ textAlign: 'center', padding: '40px 20px' }}>

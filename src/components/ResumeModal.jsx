@@ -96,10 +96,10 @@ export default function ResumeModal({ isOpen, onClose }) {
         'Developed a full-stack civic issue tracking platform enabling citizens to file complaints, upload images, track issue status, and receive notifications, with an admin dashboard for analytics, filtering, status management, and user management.',
     },
     {
-      title: 'Air Quality Monitoring & Alert System',
-      tech: ['Python', 'HTML', 'CSS', 'JavaScript'],
+      title: 'Lakeside — Procedural Pixel-Art Animation',
+      tech: ['Python', 'NumPy', 'Pygame', 'FFmpeg'],
       description:
-        'Developed an environmental monitoring system designed to collect air-quality and weather parameters using sensors and present pollution levels through a color-coded AQI interface with alerts.',
+        'Built a seamless 24-second, four-season animation drawn entirely in code with visual effects such as dithering, haze and bloom, plus 1080×1920 video export.',
     },
   ];
 
@@ -112,23 +112,27 @@ export default function ResumeModal({ isOpen, onClose }) {
       title: 'Machine Learning Using Python',
       issuer: 'SimpliLearn',
     },
+    {
+      title: 'Robotics Workshop',
+      issuer: 'TechFest (IITB)',
+    },
   ];
 
   const achievements = [
+    {
+      title: 'Academic Excellence',
+      detail:
+        'Maintained a 9.75 CGPA in Bachelor of Engineering in Computer Science & Engineering at Dayananda Sagar College of Engineering.',
+    },
     {
       title: 'Smart India Hackathon',
       detail:
         'Participated and selected in the internal hackathon round, contributing to an AI-driven business advisory solution for rural micro-entrepreneurs.',
     },
     {
-      title: 'Academic Excellence',
+      title: 'Team Leadership & Ideathons',
       detail:
-        'Maintained a 9.75 CGPA in Bachelor of Engineering in Computer Science Engineering at Dayananda Sagar College of Engineering.',
-    },
-    {
-      title: 'Competitive Coding',
-      detail:
-        'Solved 10+ DSA problems on LeetCode, demonstrating basic problem-solving and coding skills.',
+        'Led a student engineering team in inter-college ideathons, driving problem scoping, system architecture, and final pitch delivery.',
     },
   ];
 
